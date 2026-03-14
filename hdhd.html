@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FoodBank – Feed Hope Today</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #e55a2d;
+      --primary-dark: #c74c24;
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --gray: #555;
+      --light-gray: #f5f5f5;
+      --success: #4caf50;
+      --radius: 16px;
+      --pill: 9999px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-md: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── Navbar ──────────────────────────────────────────────── */
+    nav {
+      background: var(--primary);
+      color: white;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.85;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-btn, .login-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--pill);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .login-btn {
+      background: white;
+      color: var(--primary);
+    }
+
+    .login-btn:hover {
+      background: #f0f0f0;
+    }
+
+    /* ── Hero ────────────────────────────────────────────────── */
+    .hero {
+      padding: 80px 0 120px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fffaf5 0%, #fff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-left h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .hero-left h1 span {
+      color: var(--primary);
+    }
+
+    .hero-left p {
+      font-size: 1.3rem;
+      color: var(--gray);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: var(--pill);
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 8px 24px rgba(229,90,45,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(229,90,45,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 16px 36px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: var(--pill);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-circle {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle at 30% 30%, rgba(229,90,45,0.15) 0%, transparent 60%);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .hero-img {
+      width: 420px;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 50%;
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      border: 12px solid white;
+    }
+
+    .floating-bubble {
+      position: absolute;
+      background: white;
+      padding: 12px 24px;
+      border-radius: var(--pill);
+      box-shadow: var(--shadow-md);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bubble-1 {
+      top: 60px;
+      left: -80px;
+    }
+
+    .bubble-2 {
+      bottom: 80px;
+      right: -100px;
+    }
+
+    /* ── Stats & Benefits ────────────────────────────────────── */
+    .stats-section {
+      padding: 80px 0;
+      background: var(--light-gray);
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-top: 8px;
+    }
+
+    /* ── Food Cards ──────────────────────────────────────────── */
+    .food-section {
+      padding: 100px 0 80px;
+      background: white;
+    }
+
+    .section-title {
+      font-size: 3.2rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 60px;
+      color: var(--text);
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-12px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .food-info {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .food-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .food-desc {
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+
+    .food-price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .food-cta {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: var(--pill);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .food-cta:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    /* ── Bottom CTA ──────────────────────────────────────────── */
+    .bottom-cta {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .bottom-cta h2 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .bottom-cta p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.95;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-left h1 {
+        font-size: 3.8rem;
+      }
+
+      .hero-circle, .hero-img {
+        width: 380px;
+        height: 380px;
+      }
+
+      .floating-bubble {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-left h1 {
+        font-size: 3rem;
+      }
+
+      .section-title {
+        font-size: 2.6rem;
+      }
+
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo" style="font-size:1.8rem; font-weight:900;">FoodBank</div>
+
+      <ul class="nav-links">
+        <li><a href="#">HOME</a></li>
+        <li><a href="#">ABOUT</a></li>
+        <li><a href="#">DONATE</a></li>
+        <li><a href="#">IMPACT</a></li>
+        <li><a href="#">CONTACT</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="search-btn"><i class="fas fa-search"></i></button>
+        <button class="login-btn">LOGIN</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1>Feed Hope<br><span>Today.</span></h1>
+          <p>Your donation provides nutritious meals to families facing hunger in Lagos communities. Every ₦ counts.</p>
+
+          <div class="hero-cta">
+            <button class="btn-primary">Donate Now</button>
+            <button class="btn-outline">See Our Impact</button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-circle">
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800" class="hero-img" alt="Volunteer handing food pack">
+          </div>
+
+          <!-- Floating bubbles -->
+          <div class="floating-bubble bubble-1">
+            <i class="fas fa-heart" style="color:var(--primary);"></i>
+            Thank you!
+          </div>
+
+          <div class="floating-bubble bubble-2" style="background:var(--success); color:white;">
+            4.9 ★★★★★
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats & Benefits -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+          <div class="stat-number">49,312</div>
+          <div class="stat-label">Meals Distributed</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-number">12,450</div>
+          <div class="stat-label">Happy Families</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <div class="stat-number">₦87M+</div>
+          <div class="stat-label">Raised This Year</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Items / Impact Cards -->
+  <section class="food-section">
+    <div class="container">
+      <h2 class="section-title">What Your Donation Provides</h2>
+
+      <div class="food-grid">
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=800" alt="Rice & Beans">
+          <div class="food-info">
+            <h3 class="food-title">Rice & Beans Pack</h3>
+            <p class="food-desc">Feeds a family of 4 for 1 week</p>
+            <div class="food-price">₦5,000</div>
+            <button class="food-cta">Donate This Pack</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1627308594170-5d8a9b2b9e3d?w=800" alt="Vegetable Bundle">
+          <div class="food-info">
+            <h3 class="food-title">Fresh Vegetables</h3>
+            <p class="food-desc">Weekly supply of fresh produce</p>
+            <div class="food-price">₦3,000</div>
+            <button class="food-cta">Donate This Pack</button>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800" alt="Oil & Staples">
+          <div class="food-info">
+            <h3 class="food-title">Oil & Staples</h3>
+            <p class="food-desc">Cooking essentials for a month</p>
+            <div class="food-price">₦8,000</div>
+            <button class="food-cta">Donate This Pack</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <div class="container">
+      <h2>Discover How You Can Help Today</h2>
+      <p>Every donation — big or small — brings hope and nourishment to someone in need.</p>
+
+      <button class="btn-primary" style="font-size:1.4rem; padding:20px 48px; margin-top:32px;">
+        Donate Now – Change a Life
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>
